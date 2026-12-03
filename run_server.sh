@@ -48,6 +48,15 @@ case "$MODE" in
         export MAX_TRAIN_MINUTES="${MAX_TRAIN_MINUTES:-110}"
         run_nb "server_v5_eda18_conformer_slot.ipynb"
         ;;
+    slot_ensemble)
+        export N_TTA_INFER="${N_TTA_INFER:-16}"
+        MAX_TRAIN_MINUTES="${SLOT_MINUTES:-135}" run_nb "server_v5_eda18_conformer_slot.ipynb"
+        run_nb "server_v5_pure_neural_ensemble.ipynb"
+        echo "============================================================"
+        echo "[DONE] Slot + Pure Neural Ensemble saved in $OUT_DIR"
+        ls -lh "$OUT_DIR"
+        echo "============================================================"
+        ;;
     ctc)
         export MAX_TRAIN_MINUTES="${MAX_TRAIN_MINUTES:-105}"
         run_nb "server_v5_raw_conformer_ctc.ipynb"

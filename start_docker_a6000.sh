@@ -33,6 +33,8 @@ docker run -d --name dv3-v5 --gpus all --shm-size=16g \
   -e SLOT_MINUTES="${SLOT_MINUTES:-105}" \
   -e CTC_MINUTES="${CTC_MINUTES:-100}" \
   -e N_TTA_INFER="${N_TTA_INFER:-16}" \
+  -e EPOCHS="${EPOCHS:-}" \
+  -e MAX_TRAIN_MINUTES="${MAX_TRAIN_MINUTES:-}" \
   dv3-v5:latest "$MODE"
 
 echo "Container dv3-v5 is running in background!"
